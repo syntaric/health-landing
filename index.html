@@ -700,10 +700,19 @@ header {
     position: fixed;
 }
 
-/* The request is the only point that moves; cards wait until it is home. */
-.arch-scroll .arch-dots,
+/* While the request is on its way it is the only point that moves, and the
+   cards wait until it is home. Before it leaves and after it is back, the
+   idle points travel as they do without the script. */
 .arch-fig.is-following .arch-card {
     display: none;
+}
+
+.arch-dots {
+    transition: opacity var(--dur-short) var(--ease);
+}
+
+.arch-fig.is-following .arch-dots {
+    opacity: 0;
 }
 
 .arch-lines path,
